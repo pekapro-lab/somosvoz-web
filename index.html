@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Somos Voz — Resonancia Orgánica. Quinteto vocal de beatbox y polifonía. Álbum debut SV-001, Pekapro 2026. Acceso privado.">
+  <title>Somos Voz — Resonancia Orgánica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23090A0B' width='32' height='32'/%3E%3Cpath d='M4 18 C8 10, 12 24, 16 16 S24 8, 28 16' fill='none' stroke='%23D99B4E' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-bloom" aria-hidden="true"></div>
+    <div class="gate-ripple" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="gate-inner">
+      <img class="gate-cover" src="img/portada.webp" width="1400" height="1400" alt="">
+      <p class="mono kicker">Acceso privado · SV-001</p>
+      <h1 id="gate-title" class="gate-wordmark">Somos Voz</h1>
+      <div class="breath-line" aria-hidden="true"></div>
+      <p class="gate-sub">Resonancia Orgánica</p>
+      <p class="gate-gift">Tienes en tus manos la llave.</p>
+      <p class="gate-hint">Para entrar, introduce la contraseña: <span class="gate-key">resonancia</span></p>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <label for="gate-password" class="sr-only">Contraseña</label>
+        <input id="gate-password" type="password" name="password" placeholder="Contraseña" required autofocus>
+        <button type="submit" class="btn-amber">Entrar</button>
+        <p id="gate-error" class="gate-error" hidden>Contraseña incorrecta.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="site-header">
+      <a class="brand" href="#inicio">
+        <span class="brand-name">Somos Voz</span>
+        <span class="brand-cat mono">SV-001</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Abrir menú</span>
+        <span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a href="#concepto">Concepto</a>
+        <a href="#quinteto">Quinteto</a>
+        <a href="#repertorio">Repertorio</a>
+        <a href="#ficha">Ficha</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-pulse" aria-hidden="true"></div>
+        <div class="hero-layout">
+          <figure class="hero-cover">
+            <img src="img/portada.webp" width="1400" height="1400" alt="Portada de Resonancia Orgánica, de Somos Voz: una forma de ámbar líquido sobre roca volcánica. Álbum debut SV-001, 2026, solo voz humana.">
+          </figure>
+          <div class="hero-copy">
+            <p class="mono kicker hero-kicker">Álbum debut · Solo voz humana · 2026</p>
+            <h1 class="wordmark">
+              <span>Somos</span>
+              <span>Voz</span>
+            </h1>
+            <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wave-a" d="M0 64 C80 40, 160 88, 240 60 S400 28, 480 64 640 100, 720 64 880 20, 960 58 1120 96, 1200 64" fill="none"/>
+              <path class="wave-b" d="M0 70 C100 90, 200 40, 300 68 S500 110, 600 66 800 18, 900 70 1100 100, 1200 72" fill="none"/>
+            </svg>
+            <h2 class="hero-album">Resonancia Orgánica</h2>
+            <p class="hero-meta mono"><span>SV-001 · Pekapro</span><span class="dot"> · </span><span>8 cortes · 26 min 58 s</span></p>
+            <a class="btn-amber hero-cta" href="#repertorio">Ver el repertorio</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="concepto" class="section concepto">
+        <div class="section-head">
+          <p class="mono kicker">El concepto</p>
+          <h2>Futurismo Orgánico</h2>
+        </div>
+        <div class="concepto-grid">
+          <p class="concepto-lead" id="concepto-lead"></p>
+          <div class="concepto-body" id="concepto-body"></div>
+        </div>
+      </section>
+
+      <section id="quinteto" class="section quinteto">
+        <div class="section-head">
+          <p class="mono kicker">Los cinco integrantes</p>
+          <h2>El quinteto</h2>
+        </div>
+        <div id="members" class="members"></div>
+      </section>
+
+      <section id="repertorio" class="section repertorio">
+        <div class="section-head">
+          <p class="mono kicker">8 cortes · 26 min 58 s</p>
+          <h2>Repertorio</h2>
+        </div>
+        <div class="repertorio-layout">
+          <ol id="tracklist" class="tracklist"></ol>
+          <aside id="lyrics-panel" class="lyrics-panel" hidden>
+            <div class="lyrics-bar">
+              <button type="button" class="lyrics-close" id="lyrics-close" aria-label="Cerrar letra">Cerrar</button>
+            </div>
+            <div id="lyrics-content" class="lyrics-content"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="ficha" class="section ficha">
+        <div class="section-head">
+          <p class="mono kicker">Catálogo</p>
+          <h2>Ficha del disco</h2>
+        </div>
+        <div class="ficha-layout">
+          <figure class="ficha-cover">
+            <img src="img/portada.webp" width="1400" height="1400" alt="Portada de Resonancia Orgánica, Somos Voz, SV-001.">
+          </figure>
+          <dl class="ficha-grid" id="ficha-grid"></dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+          <path d="M0 40 C150 18, 300 62, 450 40 S750 10, 900 42 1050 70, 1200 40" fill="none"/>
+        </svg>
+      </div>
+      <p class="footer-brand">Somos Voz</p>
+      <p class="mono footer-meta">Resonancia Orgánica · SV-001</p>
+      <p class="footer-copy">© 2026 Pekapro</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
