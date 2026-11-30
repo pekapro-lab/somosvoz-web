@@ -26,9 +26,9 @@
       <p class="gate-sub">Resonancia Orgánica</p>
       <p class="gate-gift">Tienes en tus manos la llave.</p>
       <p class="gate-hint">Para entrar, introduce la contraseña: <span class="gate-key">resonancia</span></p>
-      <form id="gate-form" class="gate-form" autocomplete="off">
-        <label for="gate-password" class="sr-only">Contraseña</label>
-        <input id="gate-password" type="password" name="password" placeholder="Contraseña" required autofocus>
+      <form id="gate-form" class="gate-form" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
+        <label for="gate-llave" class="sr-only">Llave de acceso</label>
+        <input id="gate-llave" class="gate-llave-input" type="text" name="sv-llave" inputmode="text" placeholder="Escribe la llave" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other">
         <button type="submit" class="btn-amber">Entrar</button>
         <p id="gate-error" class="gate-error" hidden>Contraseña incorrecta.</p>
       </form>

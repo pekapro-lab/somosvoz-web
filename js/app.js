@@ -15,7 +15,7 @@
   const els = {
     gate: document.getElementById("gate"),
     form: document.getElementById("gate-form"),
-    password: document.getElementById("gate-password"),
+    password: document.getElementById("gate-llave"),
     error: document.getElementById("gate-error"),
     app: document.getElementById("app"),
     navToggle: document.getElementById("nav-toggle"),
@@ -70,16 +70,47 @@
     setTimeout(finish, 1400);
   }
 
+  function clearGateField() {
+    const el = els.password;
+    if (!el || els.gate.hidden) return;
+    if (document.activeElement === el && el.dataset.typed === "1") return;
+    el.value = "";
+  }
+
+  function armGateField() {
+    const el = els.password;
+    if (!el) return;
+    el.value = "";
+    el.setAttribute("readonly", "readonly");
+    el.setAttribute("autocomplete", "off");
+    const unlockInput = () => el.removeAttribute("readonly");
+    el.addEventListener("focus", unlockInput);
+    el.addEventListener("pointerdown", unlockInput);
+    el.addEventListener("input", () => { el.dataset.typed = "1"; });
+    clearGateField();
+    requestAnimationFrame(clearGateField);
+    document.addEventListener("DOMContentLoaded", clearGateField);
+    window.addEventListener("pageshow", clearGateField);
+    // readonly solo un instante, para bloquear el autocompletado al cargar
+    setTimeout(() => { unlockInput(); clearGateField(); }, 700);
+  }
+
   async function onGateSubmit(ev) {
     ev.preventDefault();
     els.error.hidden = true;
-    const hash = await sha256(els.password.value.trim());
+    const typed = (els.password.value || "").trim();
+    if (!typed) {
+      els.password.focus();
+      return;
+    }
+    const hash = await sha256(typed);
     if (hash === DATA.passwordSha256) {
       sessionStorage.setItem(SESSION_KEY, "1");
       unlock(true);
     } else {
       els.error.hidden = false;
       els.password.value = "";
+      delete els.password.dataset.typed;
       els.password.focus();
     }
   }
@@ -472,6 +503,7 @@
   }
 
   els.form.addEventListener("submit", onGateSubmit);
+  armGateField();
   render();
   if (sessionStorage.getItem(SESSION_KEY) === "1") unlock(false);
 })();

@@ -252,6 +252,12 @@ a:hover { color: var(--hueso); }
   letter-spacing: 0.12em;
 }
 
+/* type=text + masking: evita que el gestor de contraseñas rellene el campo */
+.gate-llave-input {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+
 .gate-form input::placeholder {
   color: var(--hueso-mute);
   letter-spacing: 0.06em;
